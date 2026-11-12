@@ -5,7 +5,7 @@ namespace NZWalks.Repository;
 
 public interface IWalkRepository
 {
-    Task<IEnumerable<Walk>> GetAllAsync();
+    Task<IEnumerable<Walk>> GetAllAsync(string? filterOn, string? filterQuery);
     Task<Walk?> GetById(Guid id);
     Task<Walk?> CreateAsync(Walk walk);
     Task<Walk?> UpdateAsync(Guid id, Walk walk);

@@ -16,9 +16,12 @@ public class WalkController(IWalkRepository walkRepository, IMapper mapper) : Co
     private readonly IWalkRepository walkRepository = walkRepository;
 
     [HttpGet]
-    public async Task<ActionResult> Index()
+    public async Task<ActionResult> Index(
+        [FromQuery] string? filterOn = null,
+        [FromQuery] string? filterQuery = null
+    )
     {
-        IEnumerable<Walk> walks = await walkRepository.GetAllAsync();
+        IEnumerable<Walk> walks = await walkRepository.GetAllAsync(filterOn, filterQuery);
         IEnumerable<WalkDto> walkdDto = _mapper.Map<IEnumerable<WalkDto>>(walks);
 
         return Ok(walkdDto);
