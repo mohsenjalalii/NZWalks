@@ -10,9 +10,22 @@ public class SqlWalkRepository(NZWalksDbContext dbContext) : IWalkRepository
 {
     private readonly NZWalksDbContext _db = dbContext;
 
-    public async Task<IEnumerable<Walk>> GetAllAsync()
+    public async Task<IEnumerable<Walk>> GetAllAsync(string? filterOn, string? filterQuery)
     {
-        return await _db.Walk.Include("Difficulty").Include("Region").ToListAsync();
+        var walks = _db.Walk.Include("Difficulty").Include("Region").AsQueryable();
+
+        if (
+            string.IsNullOrWhiteSpace(filterOn) == false
+            && string.IsNullOrWhiteSpace(filterQuery) == false
+        )
+        {
+            if (filterOn.Equals("Name", StringComparison.OrdinalIgnoreCase))
+            {
+                walks = walks.Where(w => w.Name.Contains(filterQuery));
+            }
+        }
+
+        return await walks.ToListAsync();
     }
 
     public async Task<Walk?> GetById(Guid id)
