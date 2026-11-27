@@ -10,7 +10,14 @@ public class SqlWalkRepository(NZWalksDbContext dbContext) : IWalkRepository
 {
     private readonly NZWalksDbContext _db = dbContext;
 
-    public async Task<IEnumerable<Walk>> GetAllAsync(string? filterOn, string? filterQuery)
+    public async Task<IEnumerable<Walk>> GetAllAsync(
+        string? filterOn,
+        string? filterQuery,
+        string? sortBy,
+        bool isAscending,
+        int pageNumber,
+        int pageSize
+    )
     {
         var walks = _db.Walk.Include("Difficulty").Include("Region").AsQueryable();
 
@@ -25,7 +32,25 @@ public class SqlWalkRepository(NZWalksDbContext dbContext) : IWalkRepository
             }
         }
 
-        return await walks.ToListAsync();
+        if (string.IsNullOrWhiteSpace(sortBy) == false)
+        {
+            if (sortBy.Equals("Name", StringComparison.OrdinalIgnoreCase))
+            {
+                walks = isAscending
+                    ? walks.OrderBy(w => w.Name)
+                    : walks.OrderByDescending(w => w.Name);
+            }
+            else if (sortBy.Equals("lengthInKm", StringComparison.OrdinalIgnoreCase))
+            {
+                walks = isAscending
+                    ? walks.OrderBy(w => w.LengthInKm)
+                    : walks.OrderByDescending(w => w.LengthInKm);
+            }
+        }
+
+        int skipResult = (pageNumber - 1) * pageSize;
+
+        return await walks.Skip(skipResult).Take(pageSize).ToListAsync();
     }
 
     public async Task<Walk?> GetById(Guid id)

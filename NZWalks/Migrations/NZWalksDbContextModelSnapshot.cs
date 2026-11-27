@@ -34,7 +34,7 @@ namespace NZWalks.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Difficulty");
+                    b.ToTable("Difficulty", (string)null);
 
                     b.HasData(
                         new
@@ -73,7 +73,7 @@ namespace NZWalks.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Region");
+                    b.ToTable("Region", (string)null);
 
                     b.HasData(
                         new
@@ -117,7 +117,7 @@ namespace NZWalks.Migrations
 
                     b.HasIndex("RegionId");
 
-                    b.ToTable("Walk");
+                    b.ToTable("Walk", (string)null);
                 });
 
             modelBuilder.Entity("NZWalks.Models.Domain.Walk", b =>

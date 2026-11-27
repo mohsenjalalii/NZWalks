@@ -1,8 +1,3 @@
-NZWalks/bin/
-NZWalks/obj/
-bin/
-obj/
-/NZWalks/bin/
-/NZWalks/obj/
-/bin/
-/obj/
+# .NET build output
+**/bin/
+**/obj/
