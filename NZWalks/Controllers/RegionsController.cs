@@ -1,4 +1,5 @@
 using AutoMapper;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using NZWalks.CustomActionFilters;
@@ -9,8 +10,8 @@ using NZWalks.Repository;
 
 namespace NZWalks.Controllers;
 
-[Route("api/[controller]")]
 [ApiController]
+[Route("api/[controller]")]
 public class RegionsController(
     NZWalksDbContext dbContext,
     IRegionRepository regionRepository,
@@ -21,6 +22,7 @@ public class RegionsController(
     private readonly IRegionRepository regionRepository = regionRepository;
     private readonly IMapper _mapper = mapper;
 
+    [Authorize(Roles = "Reader")]
     [HttpGet]
     public async Task<IActionResult> GetAll()
     {
@@ -30,6 +32,7 @@ public class RegionsController(
         return Ok(reginoDto);
     }
 
+    [Authorize(Roles = "Reader")]
     [HttpGet]
     [Route("{id}")]
     public async Task<IActionResult> GetById(Guid id)
@@ -44,6 +47,7 @@ public class RegionsController(
         return Ok(regionDto);
     }
 
+    [Authorize(Roles = "Writer,Reader")]
     [HttpPost]
     [ValidateModel]
     public async Task<IActionResult> Create([FromBody] AddRegionRequestDto addRegionRequestDto)
@@ -55,6 +59,7 @@ public class RegionsController(
         return CreatedAtAction(nameof(GetById), new { id = regionDto.Id }, regionDto);
     }
 
+    [Authorize(Roles = "Writer")]
     [HttpPut]
     [Route("{id:Guid}")]
     [ValidateModel]
@@ -74,6 +79,7 @@ public class RegionsController(
         return Ok(regionDto);
     }
 
+    [Authorize(Roles = "Writer")]
     [HttpDelete]
     public async Task<IActionResult> Delete(Guid id)
     {

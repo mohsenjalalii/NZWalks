@@ -12,7 +12,7 @@ public class TokenRepository : ITokenRepository
 
     public TokenRepository(IConfiguration configuration)
     {
-        this._configuration = configuration;
+        _configuration = configuration;
     }
 
     public string CreateJWTToken(IdentityUser user, List<string> roles)
@@ -29,7 +29,7 @@ public class TokenRepository : ITokenRepository
 
         var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_configuration["Jwt:Key"]));
         var credentials = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);
-        var token = new JwtSecurityToken(_configuration["Jwt:Issuer"], _configuration["Jwt: Audience"],
+        var token = new JwtSecurityToken(_configuration["Jwt:Issuer"], _configuration["Jwt:Audience"],
             claims,
             expires: DateTime.Now.AddMinutes(15),
             signingCredentials: credentials);
