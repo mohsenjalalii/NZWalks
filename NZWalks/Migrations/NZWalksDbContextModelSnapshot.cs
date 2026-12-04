@@ -34,7 +34,7 @@ namespace NZWalks.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Difficulty", (string)null);
+                    b.ToTable("Difficulty");
 
                     b.HasData(
                         new
@@ -52,6 +52,35 @@ namespace NZWalks.Migrations
                             Id = new Guid("9f259eff-19a9-4937-a63d-9c9cc86716ed"),
                             Name = "Hard"
                         });
+                });
+
+            modelBuilder.Entity("NZWalks.Models.Domain.Image", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("FileDescription")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("FileExtension")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("FileName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("FilePath")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<long>("FileSizeInBytes")
+                        .HasColumnType("bigint");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Image");
                 });
 
             modelBuilder.Entity("NZWalks.Models.Domain.Region", b =>
@@ -73,7 +102,7 @@ namespace NZWalks.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Region", (string)null);
+                    b.ToTable("Region");
 
                     b.HasData(
                         new
@@ -117,7 +146,7 @@ namespace NZWalks.Migrations
 
                     b.HasIndex("RegionId");
 
-                    b.ToTable("Walk", (string)null);
+                    b.ToTable("Walk");
                 });
 
             modelBuilder.Entity("NZWalks.Models.Domain.Walk", b =>
